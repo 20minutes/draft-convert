@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # Yarn 1 reads setup-node's auth config even for cache/install commands.
+      NODE_AUTH_TOKEN: not-needed-for-public-dependencies
     steps:
       - name: checkout
         uses: actions/checkout@v7
