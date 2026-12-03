@@ -1,6 +1,6 @@
 import React from 'react'
-import ReactDOMServer from 'react-dom/server'
 import invariant from 'tiny-invariant'
+import renderToStaticMarkup from './renderToStaticMarkup.js'
 import splitReactElement from './splitReactElement.js'
 
 function hasChildren(element) {
@@ -19,7 +19,7 @@ export default function getBlockTags(blockHTML) {
 
   if (React.isValidElement(blockHTML)) {
     if (hasChildren(blockHTML)) {
-      return ReactDOMServer.renderToStaticMarkup(blockHTML)
+      return renderToStaticMarkup(blockHTML)
     }
 
     return splitReactElement(blockHTML)

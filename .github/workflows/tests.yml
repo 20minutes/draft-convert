@@ -14,6 +14,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        react-version: [18, 19]
 
     steps:
       - name: checkout
@@ -26,7 +29,11 @@ jobs:
           cache: 'yarn'
 
       - name: install
-        run: yarn install
+        run: yarn install --frozen-lockfile
+
+      - name: use React 19
+        if: matrix.react-version == 19
+        run: yarn add --dev --ignore-scripts react@^19 react-dom@^19
 
       - name: build
         run: yarn build
