@@ -11,6 +11,12 @@ Forked version:
 
 For the official readme, [check the official project](https://github.com/HubSpot/draft-convert).
 
+## React 19
+
+As in upstream, image preload links added by React 19 are removed from converted HTML.
+Explicit image preload links rendered through React elements are also removed; other links are kept.
+React 18 output is unchanged.
+
 ## `validateHTML` (option of `convertToHTML`)
 
 `validateHTML` take the final HTML of the current block as parameter and must return a boolean saying if every thing is ok.

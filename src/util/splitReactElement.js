@@ -1,6 +1,6 @@
 import React from 'react'
-import ReactDOMServer from 'react-dom/server'
 import invariant from 'tiny-invariant'
+import renderToStaticMarkup from './renderToStaticMarkup.js'
 
 // see http://w3c.github.io/html/syntax.html#writing-html-documents-elements
 const VOID_TAGS = [
@@ -22,12 +22,10 @@ const VOID_TAGS = [
 
 export default function splitReactElement(element) {
   if (VOID_TAGS.indexOf(element.type) !== -1) {
-    return ReactDOMServer.renderToStaticMarkup(element)
+    return renderToStaticMarkup(element)
   }
 
-  const tags = ReactDOMServer.renderToStaticMarkup(React.cloneElement(element, {}, '\r')).split(
-    '\r'
-  )
+  const tags = renderToStaticMarkup(React.cloneElement(element, {}, '\r')).split('\r')
 
   invariant(tags.length > 1, `convertToHTML: Element of type ${element.type} must render children`)
 

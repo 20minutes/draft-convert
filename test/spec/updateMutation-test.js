@@ -30,8 +30,8 @@ describe('updateMutation', function run() {
       )
     })
 
-    it.skip('does not split the updated mutation', () => {
-      expect(Array.isArray(this.updateMutation)).toBe(false)
+    it('does not split the updated mutation', () => {
+      expect(Array.isArray(updatedMutation)).toBe(false)
     })
 
     it('moves the mutation to the correct point', () => {
@@ -67,8 +67,8 @@ describe('updateMutation', function run() {
       )
     })
 
-    it.skip('does not split the updated mutation', () => {
-      expect(Array.isArray(this.updateMutation)).toBe(false)
+    it('does not split the updated mutation', () => {
+      expect(Array.isArray(updatedMutation)).toBe(false)
     })
 
     it('increases the mutation length to the correct size', () => {
@@ -104,8 +104,8 @@ describe('updateMutation', function run() {
       )
     })
 
-    it.skip('does not split the updated mutation', () => {
-      expect(Array.isArray(this.updateMutation)).toBe(false)
+    it('does not split the updated mutation', () => {
+      expect(Array.isArray(updatedMutation)).toBe(false)
     })
 
     it('moves the mutation to the correct point', () => {

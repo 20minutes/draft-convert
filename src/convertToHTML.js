@@ -1,6 +1,5 @@
 import DraftJS from 'draft-js'
 import React from 'react'
-import ReactDOMServer from 'react-dom/server'
 import invariant from 'tiny-invariant'
 import blockEntities from './blockEntities.js'
 import blockInlineStyles from './blockInlineStyles.js'
@@ -10,6 +9,7 @@ import accumulateFunction from './util/accumulateFunction.js'
 import blockTypeObjectFunction from './util/blockTypeObjectFunction.js'
 import getBlockTags from './util/getBlockTags.js'
 import getNestedBlockTags from './util/getNestedBlockTags.js'
+import renderToStaticMarkup from './util/renderToStaticMarkup.js'
 
 const { convertToRaw } = DraftJS
 
@@ -101,7 +101,7 @@ const convertToHTML =
 
         if (innerHTML.length === 0 && Object.hasOwn(blockHTML, 'empty')) {
           if (React.isValidElement(blockHTML.empty)) {
-            html = ReactDOMServer.renderToStaticMarkup(blockHTML.empty)
+            html = renderToStaticMarkup(blockHTML.empty)
           } else {
             html = blockHTML.empty
           }

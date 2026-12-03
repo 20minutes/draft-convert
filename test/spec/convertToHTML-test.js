@@ -1097,6 +1097,92 @@ describe('convertToHTML', () => {
     expect(() => convertToHTML(contentState)).toThrow(/missing HTML definition/)
   })
 
+  it('renders images in block HTML without preload links', () => {
+    const contentState = buildContentState([{ type: 'atomic', text: ' ' }])
+
+    const result = convertToHTML({
+      blockToHTML: {
+        atomic: (
+          <figure>
+            <img src="https://x.test/a.png" />
+          </figure>
+        ),
+      },
+    })(contentState)
+
+    expect(result).toBe('<figure><img src="https://x.test/a.png"/></figure>')
+  })
+
+  it('renders several image entities in one block without preload links', () => {
+    const contentState = buildContentState(
+      [
+        {
+          text: 'a b',
+          entityRanges: [
+            { key: 0, offset: 0, length: 1 },
+            { key: 1, offset: 2, length: 1 },
+          ],
+        },
+      ],
+      {
+        0: { type: 'IMAGE', mutability: 'IMMUTABLE', data: { src: 'https://x.test/1.png' } },
+        1: { type: 'IMAGE', mutability: 'IMMUTABLE', data: { src: 'https://x.test/2.png' } },
+      }
+    )
+
+    const result = convertToHTML({
+      entityToHTML: (entity, originalText) =>
+        entity.type === 'IMAGE' ? <img src={entity.data.src} /> : originalText,
+    })(contentState)
+
+    expect(result).toBe(
+      '<p><img src="https://x.test/1.png"/> <img src="https://x.test/2.png"/></p>'
+    )
+  })
+
+  it('renders an image inside an entity element without preload links', () => {
+    const contentState = buildContentState(
+      [{ text: 'Hello', entityRanges: [{ key: 0, offset: 0, length: 5 }] }],
+      {
+        0: { type: 'LINK', mutability: 'MUTABLE', data: { url: 'https://x.test' } },
+      }
+    )
+
+    const result = convertToHTML({
+      entityToHTML: (entity, originalText) => {
+        if (entity.type === 'LINK') {
+          return (
+            <a href={entity.data.url}>
+              <img src="https://x.test/icon.png" />
+              {originalText}
+            </a>
+          )
+        }
+
+        return originalText
+      },
+    })(contentState)
+
+    expect(result).toBe(
+      '<p><a href="https://x.test"><img src="https://x.test/icon.png"/>Hello</a></p>'
+    )
+  })
+
+  it('renders an empty block image without preload links before validating HTML', () => {
+    const contentState = buildContentState([{ text: '' }])
+    const validateHTML = jest.fn(() => true)
+
+    const result = convertToHTML({
+      blockToHTML: {
+        unstyled: { element: <p />, empty: <img src="https://x.test/empty.png" /> },
+      },
+      validateHTML,
+    })(contentState)
+
+    expect(result).toBe('<img src="https://x.test/empty.png"/>')
+    expect(validateHTML).toHaveBeenCalledWith(result)
+  })
+
   it('validate final HTML', () => {
     const contentState = buildContentState(
       [
