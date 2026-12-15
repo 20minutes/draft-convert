@@ -128,7 +128,7 @@ describe('blockInlineStyles', () => {
     expect(result).toBe('12<span>34</span>5')
   })
 
-  it('applies custom styles defined in middleware', () => {
+  it('extends default styles through middleware', () => {
     const contentState = buildRawBlock('12345', [
       {
         style: 'BOLD',

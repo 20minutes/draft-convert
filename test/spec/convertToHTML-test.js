@@ -298,7 +298,7 @@ describe('convertToHTML', () => {
     expect(result).toBe('<p>&lt;&amp;&gt;<a>test</a></p>')
   })
 
-  it('escapes HTML in text of blocks before entities', () => {
+  it('escapes HTML in text within entities', () => {
     const contentState = buildContentState(
       [
         {
